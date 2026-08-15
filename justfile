@@ -7,7 +7,7 @@ fmt:
     git diff --exit-code
 
 check:
-    moon check --target native
+    moon check --deny-warn --target native
 
 clean:
     moon clean

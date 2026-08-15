@@ -7,8 +7,9 @@ options(
   link: {
     "native": {
       "cc": "clang",
-      "cc-link-flags": "-lglfw",
+      "cc-link-flags": "-lglfw -framework Cocoa -framework IOKit -framework CoreFoundation -framework QuartzCore",
     },
   },
-  "supported-targets": [ "native" ],
 )
+
+supported_targets = "native"
