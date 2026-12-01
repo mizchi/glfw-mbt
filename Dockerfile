@@ -1,6 +1,7 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV MOON_CC=clang
 
 # System dependencies (GLFW + Xvfb for headless)
 RUN apt-get update && apt-get install -y \
@@ -25,5 +26,4 @@ RUN moon check --target native
 
 # Build and run smoke test with virtual display
 WORKDIR /glfw-mbt/examples/smoke_test
-RUN moon build src --target native
-RUN xvfb-run -a ./_build/native/debug/build/smoke_test.exe
+RUN xvfb-run -a moon run --target native --release src
