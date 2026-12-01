@@ -1,0 +1,20 @@
+----
+import {
+  "moonbitlang/core/env",
+}
+----
+
+///|
+fn main {
+  let flags = match @env.get_env_var("MOON_HOST_OS") {
+    Some("macos") =>
+      "-L/opt/homebrew/lib -L/usr/local/lib -lglfw -Wl,-rpath,/opt/homebrew/lib -Wl,-rpath,/usr/local/lib -framework Cocoa -framework IOKit -framework CoreFoundation -framework QuartzCore"
+    Some("windows") =>
+      "-LC:/vcpkg/installed/x64-windows-static/lib -lglfw3 -lgdi32 -luser32 -lshell32"
+    _ => "-lglfw"
+  }
+  let config : Json = {
+    "link_configs": [{ "package": "mizchi/glfw", "link_flags": flags }],
+  }
+  println(config.stringify())
+}

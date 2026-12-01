@@ -17,13 +17,13 @@ Requires GLFW installed on the system:
 brew install glfw
 
 # Windows (vcpkg)
-vcpkg install glfw3
+vcpkg install glfw3:x64-windows-static
 
 # Linux (apt)
 sudo apt install libglfw3-dev
 ```
 
-Consumer projects need `-lglfw` in their `cc-link-flags` (link flags do not propagate through dependencies).
+The module supplies the platform-specific native link flags. On Windows, set `CPATH` to the vcpkg GLFW include directory.
 
 ## Usage
 
@@ -31,7 +31,7 @@ Consumer projects need `-lglfw` in their `cc-link-flags` (link flags do not prop
 fn main {
   if @glfw.glfw_init() {
     let window = @glfw.create_window(800, 600, "Hello")
-    while not(@glfw.window_should_close(window)) {
+    while !@glfw.window_should_close(window) {
       @glfw.poll_events()
       // render...
     }

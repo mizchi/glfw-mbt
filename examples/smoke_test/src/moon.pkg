@@ -1,15 +1,7 @@
 import {
-  "mizchi/glfw" @glfw,
+  "mizchi/glfw",
 }
 
-options(
-  "is-main": true,
-  link: {
-    "native": {
-      "cc": "clang",
-      "cc-link-flags": "-lglfw -framework Cocoa -framework IOKit -framework CoreFoundation -framework QuartzCore",
-    },
-  },
-)
+pkgtype(kind: "executable")
 
 supported_targets = "native"

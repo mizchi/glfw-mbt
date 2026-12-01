@@ -15,3 +15,7 @@ repository = "https://github.com/mizchi/glfw-mbt"
 description = "GLFW MoonBit bindings (native FFI + C stub)"
 
 keywords = [ "glfw", "native", "ffi", "window", "input" ]
+
+options(
+  "--moonbit-unstable-prebuild": "scripts/native-link.mbtx",
+)

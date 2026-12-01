@@ -1,3 +1,4 @@
+///|
 fn main {
   println("=== GLFW Smoke Test ===")
   if @glfw.glfw_init() {
@@ -5,6 +6,8 @@ fn main {
     let window = @glfw.create_window(640, 480, "Smoke Test")
     let w = @glfw.get_window_width(window)
     let h = @glfw.get_window_height(window)
+    assert_eq(w, 640)
+    assert_eq(h, 480)
     println("OK: Window created (\{w}x\{h})")
     @glfw.poll_events()
     println("OK: Events polled")
@@ -19,6 +22,6 @@ fn main {
     @glfw.terminate()
     println("=== All tests passed ===")
   } else {
-    println("ERROR: GLFW initialization failed")
+    abort("GLFW initialization failed")
   }
 }
